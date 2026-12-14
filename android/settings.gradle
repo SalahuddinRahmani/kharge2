@@ -5,9 +5,7 @@ pluginManagement {
         file("local.properties").withInputStream {
             properties.load(it)
         }
-        def flutterSdkPath = properties.getProperty("flutter.sdk")
-        assert flutterSdkPath != null
-        return flutterSdkPath
+        properties.getProperty("flutter.sdk")
     }()
 
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
@@ -21,6 +19,8 @@ pluginManagement {
 
 plugins {
     id "dev.flutter.flutter-plugin-loader" version "1.0.0"
+    id "com.android.application" version "8.3.2" apply false
+    id "org.jetbrains.kotlin.android" version "1.9.22" apply false
 }
 
 include ":app"
